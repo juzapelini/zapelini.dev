@@ -1,56 +1,481 @@
-<!DOCTYPE html>
-<html lang="pt-br">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Site em Construção</title>
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="Juliano Zapelini Batista (Zap) — líder de tecnologia com mais de 20 anos de experiência no setor bancário, em Curitiba/PR. Todos os links num lugar só." />
+    <link rel="icon" href="data:," />
+    <title>Zap · Juliano Zapelini Batista — Links</title>
+
+    <!-- ================================================================
+         CONFIGURAÇÃO DOS LINKS — edite aqui
+         Para publicar no zapelini.dev, basta trocar os href "#" abaixo
+         pelos endereços reais. Enquanto o href for "#", o botão aparece
+         com o selo "a configurar" e não navega para lugar nenhum.
+         ================================================================ -->
+    <script>
+      var LINKS = [
+        {
+          group: "Conecte-se",
+          items: [
+            {
+              title: "LinkedIn",
+              subtitle: "Perfil profissional completo",
+              href: "https://br.linkedin.com/in/juliano-zapelini",
+              icon: "linkedin",
+              featured: true
+            },
+            {
+              title: "GitHub",
+              subtitle: "github.com/juzapelini — código e projetos",
+              href: "https://github.com/juzapelini",
+              icon: "code"
+            },
+            {
+              title: "E-mail",
+              subtitle: "Contato profissional",
+              href: "#", /* TODO: trocar por mailto:seu@email.com */
+              icon: "mail"
+            }
+          ]
+        }
+      ];
+    </script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+
     <style>
-        body {
-            margin: 0;
-            padding: 0;
-            font-family: 'Arial', sans-serif;
-            background-color: #0d1b2a;
-            height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            position: relative;
-        }
+      :root {
+        --bg: #0b0e13;
+        --bg-2: #10141b;
+        --card: #151a22;
+        --card-hover: #1a212c;
+        --line: rgba(255, 255, 255, 0.09);
+        --line-strong: rgba(255, 255, 255, 0.16);
+        --text: #f2f5f9;
+        --muted: #a3adb9;
+        --faint: #6c7684;
+        --accent: #2f8cff;
+        --accent-2: #7cc0ff;
+        --accent-ink: #04121f;
+      }
 
-        .container {
-            padding: 2rem;
-            background: rgba(255, 255, 255, 0.9);
-            border-radius: 10px;
-            box-shadow: 0 8px 32px rgba(31, 38, 135, 0.15);
-        }
+      * { box-sizing: border-box; }
 
-        h1 {
-            color: #ffffff;
-            font-size: 3rem;
-            text-align: center;
-            margin-bottom: 1rem;
-        }
+      html { -webkit-text-size-adjust: 100%; }
 
-        p {
-            color: #666;
-            font-size: 1.2rem;
-            line-height: 1.6;
-        }
+      body {
+        margin: 0;
+        min-height: 100dvh;
+        background:
+          radial-gradient(560px 380px at 50% -120px, rgba(47, 140, 255, 0.16), transparent 65%),
+          var(--bg);
+        color: var(--text);
+        font-family: "Archivo", system-ui, -apple-system, "Segoe UI", sans-serif;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+      }
 
-        .construction-note {
-            color: #142d4c;
-            font-size: 0.9rem;
-            position: absolute;
-            bottom: 10px;
-            right: 10px;
-        }
+      .wrap {
+        position: relative;
+        width: 100%;
+        max-width: 540px;
+        margin: 0 auto;
+        padding: 56px 20px 40px;
+      }
+
+      /* ---------- Perfil ---------- */
+      .profile { text-align: center; }
+
+      .avatar {
+        width: 96px;
+        height: 96px;
+        margin: 0 auto 20px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-size: 32px;
+        font-weight: 800;
+        letter-spacing: 0.02em;
+        color: #ffffff;
+        background: linear-gradient(145deg, #3d9bff, #0a66c2 75%);
+        box-shadow:
+          0 0 0 4px var(--bg),
+          0 0 0 5px rgba(47, 140, 255, 0.45),
+          0 18px 40px -14px rgba(47, 140, 255, 0.55);
+      }
+
+      h1 {
+        margin: 0;
+        font-size: 29px;
+        line-height: 1.18;
+        font-weight: 800;
+        letter-spacing: -0.01em;
+      }
+
+      h1 .nick { color: var(--accent-2); }
+
+      .headline {
+        margin: 10px 0 0;
+        font-size: 16px;
+        font-weight: 600;
+        color: var(--accent-2);
+      }
+
+      .handle {
+        margin: 6px 0 0;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 13px;
+        color: var(--faint);
+      }
+
+      .bio {
+        margin: 16px auto 0;
+        max-width: 42ch;
+        font-size: 16px;
+        line-height: 1.55;
+        color: var(--muted);
+      }
+
+      .bio strong { color: var(--text); font-weight: 600; }
+
+      .tags {
+        margin: 20px 0 0;
+        padding: 0;
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+
+      .tags li {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 12px;
+        color: var(--muted);
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 6px 12px;
+        background: rgba(255, 255, 255, 0.02);
+      }
+
+      /* ---------- Links ---------- */
+      .group-label {
+        margin: 38px 4px 12px;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 11px;
+        font-weight: 500;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        color: var(--faint);
+        display: flex;
+        align-items: center;
+        gap: 12px;
+      }
+
+      .group-label::after {
+        content: "";
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+      }
+
+      .links {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .link {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+        min-height: 72px;
+        padding: 14px 18px 14px 14px;
+        border-radius: 18px;
+        border: 1px solid var(--line);
+        background: var(--card);
+        color: var(--text);
+        text-decoration: none;
+        transition: background 0.18s ease, border-color 0.18s ease, transform 0.18s ease;
+        -webkit-tap-highlight-color: transparent;
+      }
+
+      .link:hover {
+        background: var(--card-hover);
+        border-color: var(--line-strong);
+        transform: translateY(-1px);
+      }
+
+      .link:active { transform: translateY(0); }
+
+      .link:focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+      }
+
+      .link .icon {
+        flex: 0 0 auto;
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        display: grid;
+        place-items: center;
+        background: rgba(255, 255, 255, 0.05);
+        border: 1px solid var(--line);
+        color: var(--text);
+      }
+
+      .link .icon svg { width: 23px; height: 23px; display: block; }
+
+      .link .body { flex: 1 1 auto; min-width: 0; }
+
+      .link .title {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 8px;
+        font-size: 17px;
+        font-weight: 700;
+        line-height: 1.25;
+      }
+
+      .link .subtitle {
+        display: block;
+        margin-top: 2px;
+        font-size: 13.5px;
+        line-height: 1.4;
+        color: var(--muted);
+      }
+
+      .link .arrow {
+        flex: 0 0 auto;
+        color: var(--faint);
+        transition: transform 0.18s ease, color 0.18s ease;
+      }
+
+      .link:hover .arrow { transform: translateX(3px); color: var(--accent-2); }
+
+      /* Destaque: LinkedIn */
+      .link.featured {
+        background: linear-gradient(135deg, #2f8cff, #0a66c2 65%, #08549f);
+        border-color: transparent;
+        color: #ffffff;
+        box-shadow: 0 16px 36px -16px rgba(47, 140, 255, 0.65);
+      }
+
+      .link.featured:hover { background: linear-gradient(135deg, #439aff, #0d72d4 65%, #095daa); }
+
+      .link.featured .icon {
+        background: rgba(255, 255, 255, 0.16);
+        border-color: rgba(255, 255, 255, 0.22);
+        color: #ffffff;
+      }
+
+      .link.featured .subtitle { color: rgba(255, 255, 255, 0.82); }
+      .link.featured .arrow { color: rgba(255, 255, 255, 0.65); }
+      .link.featured:hover .arrow { color: #ffffff; }
+
+      /* Placeholder ainda sem link real */
+      .badge {
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 10.5px;
+        font-weight: 500;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        color: var(--accent-2);
+        border: 1px dashed rgba(124, 192, 255, 0.5);
+        border-radius: 999px;
+        padding: 3px 8px;
+        white-space: nowrap;
+      }
+
+      .link.placeholder { border-style: dashed; }
+      .link.placeholder .icon,
+      .link.placeholder .subtitle { opacity: 0.75; }
+
+      /* ---------- Rodapé ---------- */
+      footer {
+        margin-top: 48px;
+        text-align: center;
+        font-family: "JetBrains Mono", ui-monospace, monospace;
+        font-size: 13px;
+        color: var(--faint);
+      }
+
+      footer .dot { color: var(--accent); }
+
+      /* ---------- Aviso do placeholder ---------- */
+      .toast {
+        position: fixed;
+        left: 50%;
+        bottom: calc(24px + max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px)));
+        transform: translate(-50%, 16px);
+        max-width: min(92vw, 420px);
+        padding: 12px 18px;
+        border-radius: 14px;
+        background: #1c232e;
+        border: 1px solid var(--line-strong);
+        color: var(--text);
+        font-size: 14px;
+        line-height: 1.45;
+        text-align: center;
+        opacity: 0;
+        pointer-events: none;
+        transition: opacity 0.22s ease, transform 0.22s ease;
+        z-index: 10;
+      }
+
+      .toast.show { opacity: 1; transform: translate(-50%, 0); }
+
+      @media (min-width: 720px) {
+        .wrap { padding-top: 84px; }
+        h1 { font-size: 33px; }
+        .avatar { width: 108px; height: 108px; font-size: 36px; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .link, .link .arrow, .toast { transition: none; }
+        .link:hover { transform: none; }
+      }
     </style>
-</head>
-<body>
-    <div class="container">
-        <h1>zapelini.ia</h1>
-        <p class="construction-note">site em construção</p>
-    </div>
-</body>
+  </head>
+  <body>
+    <main class="wrap">
+      <header class="profile">
+        <div class="avatar" aria-hidden="true">JZ</div>
+        <h1>Juliano Zapelini Batista <span class="nick">· Zap</span></h1>
+        <p class="headline">Líder de Tecnologia | Setor Bancário</p>
+        <p class="handle">Curitiba/PR</p>
+        <p class="bio">
+          Líder de tecnologia com <strong>mais de 20 anos de experiência no
+          setor bancário</strong>, atuando no Bradesco. Formação em Economia
+          Comportamental pela ESPM.
+        </p>
+        <ul class="tags" aria-label="Áreas de atuação e interesse">
+          <li>Liderança em Tecnologia</li>
+          <li>Setor Bancário</li>
+          <li>Economia Comportamental</li>
+          <li>IA/Automação</li>
+        </ul>
+      </header>
+
+      <div id="link-groups"></div>
+
+      <noscript>
+        <p style="text-align:center; margin-top:32px;">
+          <a href="https://br.linkedin.com/in/juliano-zapelini" style="color:#7cc0ff;">LinkedIn</a> ·
+          <a href="https://github.com/juzapelini" style="color:#7cc0ff;">GitHub</a>
+        </p>
+      </noscript>
+
+      <footer>zapelini<span class="dot">.</span>dev</footer>
+    </main>
+
+    <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+    <script>
+      var ICONS = {
+        linkedin:
+          '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+          '<path d="M4.98 3.5C4.98 4.88 3.87 6 2.5 6S0 4.88 0 3.5 1.12 1 2.5 1s2.48 1.12 2.48 2.5ZM.24 8.16h4.52V23H.24ZM8.34 8.16h4.33v2.03h.06c.6-1.14 2.08-2.34 4.28-2.34 4.58 0 5.42 3.01 5.42 6.92V23h-4.52v-7.23c0-1.72-.03-3.94-2.4-3.94-2.4 0-2.77 1.87-2.77 3.81V23H8.34Z"/></svg>',
+        code:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="m8 7-5 5 5 5M16 7l5 5-5 5"/></svg>',
+        mail:
+          '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<rect x="3" y="5" width="18" height="14" rx="2.5"/>' +
+          '<path d="m3.5 7 8.5 6 8.5-6"/></svg>',
+        arrow:
+          '<svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' +
+          '<path d="M4 12h15M13 6l6 6-6 6"/></svg>'
+      };
+
+      var toast = document.getElementById("toast");
+      var toastTimer = null;
+
+      function showToast(message) {
+        toast.textContent = message;
+        toast.classList.add("show");
+        clearTimeout(toastTimer);
+        toastTimer = setTimeout(function () {
+          toast.classList.remove("show");
+        }, 3200);
+      }
+
+      var container = document.getElementById("link-groups");
+
+      LINKS.forEach(function (group) {
+        var label = document.createElement("h2");
+        label.className = "group-label";
+        label.textContent = group.group;
+        container.appendChild(label);
+
+        var list = document.createElement("nav");
+        list.className = "links";
+        list.setAttribute("aria-label", group.group);
+
+        group.items.forEach(function (item) {
+          var isPlaceholder = !item.href || item.href === "#";
+
+          var a = document.createElement("a");
+          a.className =
+            "link" +
+            (item.featured ? " featured" : "") +
+            (isPlaceholder ? " placeholder" : "");
+          a.href = item.href || "#";
+          if (!isPlaceholder) {
+            a.target = "_blank";
+            a.rel = "noopener noreferrer";
+          }
+
+          var icon = document.createElement("span");
+          icon.className = "icon";
+          icon.innerHTML = ICONS[item.icon] || ICONS.code;
+
+          var body = document.createElement("span");
+          body.className = "body";
+
+          var title = document.createElement("span");
+          title.className = "title";
+          title.appendChild(document.createTextNode(item.title));
+
+          if (isPlaceholder) {
+            var badge = document.createElement("span");
+            badge.className = "badge";
+            badge.textContent = "a configurar";
+            title.appendChild(badge);
+          }
+
+          var subtitle = document.createElement("span");
+          subtitle.className = "subtitle";
+          subtitle.textContent = item.subtitle;
+
+          body.appendChild(title);
+          body.appendChild(subtitle);
+
+          var arrow = document.createElement("span");
+          arrow.className = "arrow";
+          arrow.innerHTML = ICONS.arrow;
+
+          a.appendChild(icon);
+          a.appendChild(body);
+          a.appendChild(arrow);
+
+          if (isPlaceholder) {
+            a.addEventListener("click", function (event) {
+              event.preventDefault();
+              showToast(item.title + " ainda não foi configurado.");
+            });
+          }
+
+          list.appendChild(a);
+        });
+
+        container.appendChild(list);
+      });
+    </script>
+  </body>
 </html>
